@@ -106,7 +106,7 @@ class Component extends DCLogic {
       '/WAS NYG 24 21,NE DET 10 35,CAR NO 20 17,HOU CLE 24 27,BUF NYJ 31 12,MIA IND 22 24,JAX TEN 40 23,KC ATL 35 13,MIN GB 30 10,SEA LV 21 13,LAR ARI 34 6,SF DAL 46 40,PIT CIN 18 38,LAC BAL 23 20' +
       '/IND HOU 3 26,BAL CAR 33 35,NO CHI 13 21,TB DET 21 31,MIA BUF 9 26,JAX NYG 18 23,TEN DAL 30 51,ARI KC 7 34,NYJ LAC 27 24,PIT PHI 16 19,LV DEN 24 38,MIN SF 10 35,CIN WAS 20 22' +
       '/GB LAR 13 26,CHI DET 39 35,PHI DAL 39 38,KC BUF 10 13,DEN PIT 5 27,NO CIN 9 19,BAL HOU 23 26,NYG IND 34 30,LV CLE 16 13,ATL MIN 14 28,NYJ MIA 23 12,TEN JAX 20 37,SEA SF 17 20,WAS ARI 27 17,NE LAC 35 10,CAR TB 38 20' +
-      '/KC LAR 17 10,SF NYG 33 23,JAX CHI 9 27,CIN CLE 10 27,LAC TB 12 20,DET ATL 20 12,GB NO 33 20,WAS TEN 20 27,PHI ARI 38 39,MIA DEN 10 41,BUF NE 24 26,CAR MIN 17 30,HOU PIT 10 13';
+      '/KC LAR 17 10,SF NYG 33 23,JAX CHI 9 27,CIN CLE 10 27,LAC TB 12 20,DET ATL 20 12,GB NO 33 20,WAS TEN 20 27,PHI ARI 38 39,MIA DEN 10 41,BUF NE 24 26,CAR MIN 17 30,HOU PIT 10 13,DAL SEA 10 36';
     var rec = {}, gp = {};
     Object.keys(OWN).forEach(function (t) { rec[t] = [0, 0, 0]; gp[t] = 0; });
     RESULTS.split('/').forEach(function (w) {
@@ -116,7 +116,7 @@ class Component extends DCLogic {
         if (as === hs) { rec[a][2]++; rec[h][2]++; } else { var win = as > hs ? a : h, lose = as > hs ? h : a; rec[win][0]++; rec[lose][1]++; }
       });
     });
-    var display = ['Virginia', 'Mike', 'Nicole', 'Drew', 'Caleb', 'Luke', 'Jack', 'Court'];
+    var display = ['Virginia', 'Mike', 'Nicole', 'Drew', 'Caleb', 'Jack', 'Luke', 'Court'];
     var teams = Object.keys(OWN).map(function (t) {
       var pts = rec[t][0] + rec[t][2] * 0.5, pace = pts / gp[t] * 17, d = pace - VEGAS[t];
       return { t: t, pts: pts, pace: pace, d: d, owner: OWN[t] };
