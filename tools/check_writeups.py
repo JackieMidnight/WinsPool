@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Recompute every write-up number from RESULTS and report mismatches.
 
-Checks weeks 1-13, phone and desktop pages, plus share pages:
+Checks weeks 1-14, phone and desktop pages, plus share pages:
   weekly records, season totals, ranks, rank moves,
   "from X to Y" / "up from" rank claims, leads, best and worst weeks,
   and that every ledger score is a real result.
@@ -306,23 +306,24 @@ def check_possessives(path, errors):
 
 def main():
     weeks = results()
-    if len(weeks) < 13 or len(weeks[10]) != 13 or len(weeks[11]) != 16 or len(weeks[12]) != 14:
+    if len(weeks) < 14 or len(weeks[10]) != 13 or len(weeks[11]) != 16 or len(weeks[12]) != 14 or len(weeks[13]) != 15:
         w11 = len(weeks[10]) if len(weeks) > 10 else 0
         w12 = len(weeks[11]) if len(weeks) > 11 else 0
         w13 = len(weeks[12]) if len(weeks) > 12 else 0
-        print(f"FAIL results: {len(weeks)} weeks, week 11 has {w11} games (want 13), week 12 has {w12} (want 16), week 13 has {w13} (want 14)")
+        w14 = len(weeks[13]) if len(weeks) > 13 else 0
+        print(f"FAIL results: {len(weeks)} weeks, week 11 has {w11} games (want 13), week 12 has {w12} (want 16), week 13 has {w13} (want 14), week 14 has {w14} (want 15)")
         return 1
     truth = compute(weeks)
     errors = []
     pages = []
-    for n in range(1, 14):
+    for n in range(1, 15):
         for suffix in (f"week{n}.html", f"week{n}-desktop.html"):
             p = ROOT / suffix
             if not p.exists():
                 errors.append(f"missing {suffix}")
             else:
                 pages.append(p)
-    for name in ("share.html", "share-week12.html", "share-week11.html", "share-week10.html", "share-week9.html", "share-week8.html",
+    for name in ("share.html", "share-week13.html", "share-week12.html", "share-week11.html", "share-week10.html", "share-week9.html", "share-week8.html",
                  "share-week7.html", "share-week6.html", "share-week5.html", "share-week4.html",
                  "share-week3.html", "share-week2.html", "share-week1.html"):
         p = ROOT / name
@@ -335,14 +336,14 @@ def main():
         check_possessives(p, errors)
     # headlines in week.html INFO vs h1
     info = re.findall(r"headline: '([^']*)'", (ROOT / "week.html").read_text())
-    for n in range(1, 14):
+    for n in range(1, 15):
         h = re.search(r"<h1[^>]*>(.*?)</h1>", (ROOT / f"week{n}.html").read_text(), re.S)
         h1 = re.sub(r"<[^>]+>", "", h.group(1)).strip() if h else ""
         if n - 1 < len(info) and info[n - 1] != h1:
             errors.append(f"week.html INFO[{n}] {info[n-1]!r} != h1 {h1!r}")
     posted = re.search(r"var POSTED = (\d+)", (ROOT / "week.html").read_text())
-    if not posted or posted.group(1) != "13":
-        errors.append(f"POSTED is {posted.group(1) if posted else '?'}, want 13")
+    if not posted or posted.group(1) != "14":
+        errors.append(f"POSTED is {posted.group(1) if posted else '?'}, want 14")
     if errors:
         print(f"FAIL {len(errors)}")
         for e in errors:
