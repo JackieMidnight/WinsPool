@@ -149,13 +149,13 @@ class Component extends DCLogic {
       '/GB LAR 13 26,CHI DET 39 35,PHI DAL 39 38,KC BUF 10 13,DEN PIT 5 27,NO CIN 9 19,BAL HOU 23 26,NYG IND 34 30,LV CLE 16 13,ATL MIN 14 28,NYJ MIA 23 12,TEN JAX 20 37,SEA SF 17 20,WAS ARI 27 17,NE LAC 35 10,CAR TB 38 20' +
       '/KC LAR 17 10,SF NYG 33 23,JAX CHI 9 27,CIN CLE 10 27,LAC TB 12 20,DET ATL 20 12,GB NO 33 20,WAS TEN 20 27,PHI ARI 38 39,MIA DEN 10 41,BUF NE 24 26,CAR MIN 17 30,HOU PIT 10 13,DAL SEA 10 36' +
       '/MIN NE 10 9,NO CAR 35 52,CHI MIA 29 23,TB BAL 33 32,TEN DET 24 31,HOU WAS 19 22,IND PHI 27 0,ATL CLE 13 27,DEN NYJ 24 22,KC CIN 20 30,LAC LV 41 18,NYG SEA 10 38,LAR SF 12 27,BUF GB 40 37,PIT JAX 9 27' +
-      '/SF LAC 31 21,SEA PHI 25 17,CHI BUF 28 34,CIN CAR 20 45,NO TB 32 20,JAX HOU 16 10,IND TEN 14 20,CLE NYG 13 21,ATL WAS 22 21,MIA GB 7 28,BAL PIT 13 13';
-    var NEXT = 'Sun 4:05|NYJ|ARI,Sun 4:25|DAL|LAR,Sun 4:25|DEN|LV,Sun 8:20|DET|MIN,Mon 8:15|NE|KC'.split(',').map(function (g) { var f = g.split('|'); return { day: f[0], a: f[1], h: f[2] }; });
+      '/SF LAC 31 21,SEA PHI 25 17,CHI BUF 28 34,CIN CAR 20 45,NO TB 32 20,JAX HOU 16 10,IND TEN 14 20,CLE NYG 13 21,ATL WAS 22 21,MIA GB 7 28,BAL PIT 13 13,NYJ ARI 35 14,DAL LAR 23 30,DEN LV 31 30';
+    var NEXT = 'Sun 8:20|DET|MIN,Mon 8:15|NE|KC'.split(',').map(function (g) { var f = g.split('|'); return { day: f[0], a: f[1], h: f[2] }; });
     // Title-odds model output after Week 14, written by tools/odds.py (win chance now, a week ago, 10th and 90th percentile final score), coach order as C.
     // LEV: for each NEXT game in order, odds if the away team wins, then if the home team wins.
     var WIN = [3.8, 1.3, 76.6, 0.2, 2.0, 0.1, 6.3, 9.8], W2 = [7.0, 2.9, 53.3, 0.4, 4.7, 0.1, 9.3, 22.3];
     var P10 = [33, 30, 44, 29, 31, 27.5, 34, 35.5], P90 = [45, 39, 57, 36, 41, 39.5, 47, 46.5];
-    var LEV = [[[3.2,1.3,76.7,0.2,2.4,0.1,6.2,9.9],[4.4,1.3,76.5,0.1,1.5,0.1,6.4,9.7]],[[3.6,1.3,77.1,0.1,1.9,0.1,6.2,9.8],[3.9,1.3,76.4,0.2,2.0,0.1,6.4,9.8]],[[3.8,1.2,76.6,0.1,2.1,0.1,6.3,9.7],[3.6,1.5,76.9,0.2,1.5,0.1,6.2,10.2]],[[3.7,1.3,76.6,0.1,2.0,0.1,6.5,9.6],[3.8,1.2,76.7,0.2,1.9,0.1,6.1,10.0]],[[3.9,1.4,76.9,0.2,3.1,0.1,6.7,7.7],[3.7,1.2,76.5,0.1,1.3,0.1,6.1,11.0]]];
+    var LEV = [[[3.7,1.3,76.6,0.1,2.0,0.1,6.5,9.6],[3.8,1.2,76.7,0.2,1.9,0.1,6.1,10.0]],[[3.9,1.4,76.9,0.2,3.1,0.1,6.7,7.7],[3.7,1.2,76.5,0.1,1.3,0.1,6.1,11.0]]];
 
     var weeks = RESULTS.split('/').map(function (w) { return w.split(',').map(function (g) { var f = g.split(' '); return { a: f[0], h: f[1], as: +f[2], hs: +f[3] }; }); });
     var pts = {}, h2h = {}, selfGames = {}, rec = {}, log = {};
