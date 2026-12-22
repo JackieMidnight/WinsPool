@@ -173,7 +173,7 @@ class Component extends DCLogic {
       '/GB LAR 13 26,CHI DET 39 35,PHI DAL 39 38,KC BUF 10 13,DEN PIT 5 27,NO CIN 9 19,BAL HOU 23 26,NYG IND 34 30,LV CLE 16 13,ATL MIN 14 28,NYJ MIA 23 12,TEN JAX 20 37,SEA SF 17 20,WAS ARI 27 17,NE LAC 35 10,CAR TB 38 20' +
       '/KC LAR 17 10,SF NYG 33 23,JAX CHI 9 27,CIN CLE 10 27,LAC TB 12 20,DET ATL 20 12,GB NO 33 20,WAS TEN 20 27,PHI ARI 38 39,MIA DEN 10 41,BUF NE 24 26,CAR MIN 17 30,HOU PIT 10 13,DAL SEA 10 36' +
       '/MIN NE 10 9,NO CAR 35 52,CHI MIA 29 23,TB BAL 33 32,TEN DET 24 31,HOU WAS 19 22,IND PHI 27 0,ATL CLE 13 27,DEN NYJ 24 22,KC CIN 20 30,LAC LV 41 18,NYG SEA 10 38,LAR SF 12 27,BUF GB 40 37,PIT JAX 9 27' +
-      '/SF LAC 31 21,SEA PHI 25 17,CHI BUF 28 34,CIN CAR 20 45,NO TB 32 20,JAX HOU 16 10,IND TEN 14 20,CLE NYG 13 21,ATL WAS 22 21,MIA GB 7 28,BAL PIT 13 13,NYJ ARI 35 14,DAL LAR 23 30,DEN LV 31 30,DET MIN 27 24';
+      '/SF LAC 31 21,SEA PHI 25 17,CHI BUF 28 34,CIN CAR 20 45,NO TB 32 20,JAX HOU 16 10,IND TEN 14 20,CLE NYG 13 21,ATL WAS 22 21,MIA GB 7 28,BAL PIT 13 13,NYJ ARI 35 14,DAL LAR 23 30,DEN LV 31 30,DET MIN 27 24,NE KC 23 20';
     // A week in progress lists its unplayed games here, e.g. 5: [['Thu 8:15', 'TB', 'DAL'], ...].
     // When the week is over, add its last games to RESULTS and empty its PENDING entry.
     // The next week can be listed here before any of its games are final.
@@ -182,7 +182,8 @@ class Component extends DCLogic {
       12: [],
       13: [],
       14: [],
-      15: [['Mon 8:15', 'NE', 'KC']]
+      15: [],
+      16: [['Thu 8:15', 'HOU', 'PHI'], ['Fri 1:00', 'GB', 'CHI'], ['Fri 4:30', 'BUF', 'DEN'], ['Fri 8:15', 'LAR', 'SEA'], ['Sun 1:00', 'CLE', 'BAL'], ['Sun 1:00', 'LAC', 'MIA'], ['Sun 1:00', 'ARI', 'NO'], ['Sun 1:00', 'NE', 'NYJ'], ['Sun 4:05', 'TEN', 'LV'], ['Sun 4:25', 'SF', 'KC'], ['Sun 8:20', 'JAX', 'DAL'], ['Mon 8:15', 'NYG', 'DET'], ['Sun 1:00', 'TB', 'ATL'], ['Sun 1:00', 'CAR', 'PIT'], ['Sat 4:30', 'CIN', 'IND'], ['Sat 8:00', 'WAS', 'MIN']]
     };
     var INFO = [
       { headline: 'Luke and Drew open 3-1', posted: 'Tuesday, Sep 15' },
@@ -199,10 +200,11 @@ class Component extends DCLogic {
       { headline: 'Monday night cuts it to a half', posted: 'Tuesday, Dec 1' },
       { headline: 'Back to a game and a half', posted: 'Tuesday, Dec 8' },
       { headline: 'Virginia’s 4-0 opens it to 4.5', posted: 'Tuesday, Dec 15' },
-      { headline: 'Week 15 so far', posted: '' }
+      { headline: 'Week 15 so far', posted: '' },
+      { headline: 'Week 16 so far', posted: '' }
     ];
     var POSTED = 14; // the week the home page's write-up covers
-    var SEASON_WEEKS = 18, SHOWN_WEEKS = 15;
+    var SEASON_WEEKS = 18, SHOWN_WEEKS = 16;
     var OWN = {}; Object.keys(ROSTER).forEach(function (c) { ROSTER[c].forEach(function (t) { OWN[t] = c; }); });
     var C = Object.keys(ROSTER);
     var weeks = RESULTS.split('/').map(function (w) { return w.split(',').map(function (g) { var f = g.split(' '); return { a: f[0], h: f[1], as: +f[2], hs: +f[3] }; }); });
@@ -276,7 +278,7 @@ class Component extends DCLogic {
         border: cur ? 'var(--gold)' : 'var(--line)', bg: cur ? 'var(--gold)' : 'var(--panel)', fg: cur ? 'var(--ongold)' : 'var(--ink)', weight: cur ? '800' : '700' });
     }
 
-    var CURRENT = 15; // the week "This week" opens (keep in step with index.html)
+    var CURRENT = 16; // the week "This week" opens (keep in step with index.html)
     var deskWeeks = [];
     for (var d = 1; d <= SEASON_WEEKS; d++) {
       var dcur = d === wk, dpast = d <= latest;
