@@ -48,10 +48,15 @@ html[data-theme=light] body{background:#EEF2EA}html[data-theme=dark] body{backgr
 <p style="margin: 0; font-size: 15px; color: var(--soft)">Every Tuesday update stays here. Tap a week to reopen it exactly as it went out.</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 8px">
-<a href="week.html?w=15" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px dashed var(--gold); border-radius: 6px; text-decoration: none; color: var(--ink)">
-<span style="display: flex; flex-direction: column; align-items: center; line-height: 1"><span style="font-size: 11px; font-weight: 700; color: var(--soft)">WEEK</span><span style="font-family: Anton, Impact, sans-serif; font-size: 30px">15</span></span>
-<span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 16px">Live standings so far</b><span style="font-size: 13px; color: var(--soft)">Games Dec 17–21 · Write-up posts Tuesday, Dec 22</span></span>
+<a href="week.html?w=16" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border: 1px dashed var(--gold); border-radius: 6px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; flex-direction: column; align-items: center; line-height: 1"><span style="font-size: 11px; font-weight: 700; color: var(--soft)">WEEK</span><span style="font-family: Anton, Impact, sans-serif; font-size: 30px">16</span></span>
+<span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 16px">Live standings so far</b><span style="font-size: 13px; color: var(--soft)">Games Dec 24–28 · Write-up posts Tuesday, Dec 29</span></span>
 <span style="font-size: 11.5px; font-weight: 800; padding: 3px 7px; border-radius: 4px; border: 1px solid var(--gold); color: var(--gold)">IN PROGRESS</span>
+</a>
+<a href="week.html?w=15" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; color: var(--ink)">
+<span style="display: flex; flex-direction: column; align-items: center; line-height: 1"><span style="font-size: 11px; font-weight: 700; color: var(--soft)">WEEK</span><span style="font-family: Anton, Impact, sans-serif; font-size: 30px">15</span></span>
+<span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 16px">Week 15</b><span style="font-size: 13px; color: var(--soft)">Games Dec 17–21 · Leader: Virginia, 34</span></span>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="color: var(--soft)"><path d="M9 6l6 6-6 6"></path></svg>
 </a>
 <a href="week14.html" style="display: grid; grid-template-columns: 52px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; text-decoration: none; color: var(--ink)">
 <span style="display: flex; flex-direction: column; align-items: center; line-height: 1"><span style="font-size: 11px; font-weight: 700; color: var(--soft)">WEEK</span><span style="font-family: Anton, Impact, sans-serif; font-size: 30px">14</span></span>
@@ -173,7 +178,7 @@ html[data-theme=light] body{background:#EEF2EA}html[data-theme=dark] body{backgr
 </div>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--soft)">One sweep of three games or more: Drew is 6-0 against me. Luke’s 3-0 against me ended when the Colts beat the Eagles. Mike’s 6-0 against Luke ended when the Steelers beat the Texans. Mike’s 5-0 against Drew ended when the Vikings beat the Panthers. Virginia’s 6-0 against Mike ended when the Panthers beat the Buccaneers. Nicole’s 4-0 against Luke ended when the Eagles beat the Cowboys. My record against Nicole is 5-4. Drew’s 3-0 against Court ended when the Chargers won in Baltimore. Drew’s old 3-0 against Nicole ended when the Bears beat the Falcons. Every pair has met at least once, and Mike and Court still have the pool’s only tie. The dashes are you against yourself: Luke has had six of those games, Drew four, Nicole and Virginia three, Caleb and Court two, and Mike and I one each.</p>
+<p style="margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--soft)">One sweep of three games or more: Drew is 6-0 against me. Luke’s 3-0 against me ended when the Colts beat the Eagles. Mike’s 6-0 against Luke ended when the Steelers beat the Texans. Mike’s 5-0 against Drew ended when the Vikings beat the Panthers. Virginia’s 6-0 against Mike ended when the Panthers beat the Buccaneers. Nicole’s 4-0 against Luke ended when the Eagles beat the Cowboys. My record against Nicole is 5-4. Drew’s 3-0 against Court ended when the Chargers won in Baltimore. Drew’s old 3-0 against Nicole ended when the Bears beat the Falcons. Every pair has met at least once. Mike and Court still have a tie, and Drew and Luke tied when the Ravens and Steelers finished 13-13. The dashes are you against yourself: Luke has had six of those games, Drew five, Nicole four, Virginia and Court three, Caleb two, and Mike and I one each.</p>
 </section>
 
 <footer style="margin-top: auto; padding: 36px 16px 40px; text-align: center; border-top: 1px solid var(--line)">
@@ -203,7 +208,7 @@ class Component extends DCLogic {
       '/GB LAR 13 26,CHI DET 39 35,PHI DAL 39 38,KC BUF 10 13,DEN PIT 5 27,NO CIN 9 19,BAL HOU 23 26,NYG IND 34 30,LV CLE 16 13,ATL MIN 14 28,NYJ MIA 23 12,TEN JAX 20 37,SEA SF 17 20,WAS ARI 27 17,NE LAC 35 10,CAR TB 38 20' +
       '/KC LAR 17 10,SF NYG 33 23,JAX CHI 9 27,CIN CLE 10 27,LAC TB 12 20,DET ATL 20 12,GB NO 33 20,WAS TEN 20 27,PHI ARI 38 39,MIA DEN 10 41,BUF NE 24 26,CAR MIN 17 30,HOU PIT 10 13,DAL SEA 10 36' +
       '/MIN NE 10 9,NO CAR 35 52,CHI MIA 29 23,TB BAL 33 32,TEN DET 24 31,HOU WAS 19 22,IND PHI 27 0,ATL CLE 13 27,DEN NYJ 24 22,KC CIN 20 30,LAC LV 41 18,NYG SEA 10 38,LAR SF 12 27,BUF GB 40 37,PIT JAX 9 27' +
-      '/SF LAC 31 21,SEA PHI 25 17,CHI BUF 28 34,CIN CAR 20 45,NO TB 32 20,JAX HOU 16 10,IND TEN 14 20,CLE NYG 13 21,ATL WAS 22 21,MIA GB 7 28,BAL PIT 13 13,NYJ ARI 35 14,DAL LAR 23 30,DEN LV 31 30,DET MIN 27 24';
+      '/SF LAC 31 21,SEA PHI 25 17,CHI BUF 28 34,CIN CAR 20 45,NO TB 32 20,JAX HOU 16 10,IND TEN 14 20,CLE NYG 13 21,ATL WAS 22 21,MIA GB 7 28,BAL PIT 13 13,NYJ ARI 35 14,DAL LAR 23 30,DEN LV 31 30,DET MIN 27 24,NE KC 23 20';
     var C = ['Nicole', 'Luke', 'Virginia', 'Jack', 'Caleb', 'Court', 'Drew', 'Mike'];
     var weeks = RESULTS.split('/').map(function (w) { return w.split(',').map(function (g) { var f = g.split(' '); return { a: f[0], h: f[1], as: +f[2], hs: +f[3] }; }); });
     var pts = {}, h2h = {}, self2 = {};
