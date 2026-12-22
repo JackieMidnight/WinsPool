@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// Paint the right background before the page renders: the saved theme, else light on wide screens and dark on phones.
+try { document.documentElement.setAttribute('data-theme', localStorage.getItem('pwp-theme') || (window.matchMedia('(min-width: 1024px)').matches ? 'light' : 'dark')); } catch (e) {}
+</script>
+<title>Philly Wins Pool, Week 15 write-up</title>
+<script>
+(function () {
+  var wide = window.matchMedia('(min-width: 1024px)');
+  var go = function () { if (wide.matches && !window.matchMedia('print').matches) location.replace('week15-desktop.html'); };
+  go();
+  if (wide.addEventListener) wide.addEventListener('change', go); else if (wide.addListener) wide.addListener(go);
+})();
+</script>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Libre+Franklin:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:"Libre Franklin",system-ui,-apple-system,"Segoe UI",sans-serif;background:#0A1F14}
+a{color:#C9A24B}a:hover{color:#E2BE6A}
+.pwp-dark{--bg:#0A1F14;--panel:#102A1B;--panel2:#0D2518;--ink:#EFEDE0;--soft:#9DB5A4;--line:#1D4530;--gold:#C9A24B;--goldsoft:rgba(201,162,75,.16);--up:#9CCB55;--dn:#8A9C90;--track:#1B3A27;--chip:#163A26;--ongold:#0A1F14}
+.pwp-light{--bg:#EEF2EA;--panel:#FFFFFF;--panel2:#F6F8F3;--ink:#0C2418;--soft:#4A6353;--line:#C7D6C7;--gold:#8A6B1C;--goldsoft:rgba(138,107,28,.12);--up:#2E6A1E;--dn:#66786C;--track:#DBE3D9;--chip:#E3EADF;--ongold:#FFFFFF}
+html[data-theme=light] body{background:#EEF2EA}html[data-theme=dark] body{background:#0A1F14}
+</style>
+<script src="support.js?v=6" defer></script>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-template">
+<div class="{{modeClass}}" style="width: 100%; max-width: 480px; min-height: 100vh; margin: 0 auto; box-sizing: border-box; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; font-size: 16px; line-height: 1.5">
+
+<header style="display: flex; align-items: center; gap: 10px; height: 60px; padding: 0 16px; border-bottom: 1px solid var(--line)">
+<a href="index.html" style="display: flex; align-items: center; gap: 9px; text-decoration: none; color: var(--ink)">
+<svg width="26" height="31" viewBox="0 0 60 72" aria-hidden="true"><path d="M30 3 L56 11 V35 C56 52 45 62 30 69 C15 62 4 52 4 35 V11 Z" fill="#14452C" stroke="#C9A24B" stroke-width="4"></path><ellipse cx="30" cy="37" rx="13" ry="8" fill="#9A5530" transform="rotate(-28 30 37)"></ellipse><path d="M24 40.5 L36 33.5" stroke="#F4F1E4" stroke-width="2"></path></svg>
+<span style="font-family: Anton, Impact, 'Arial Narrow', sans-serif; font-size: 21px; letter-spacing: .03em; line-height: 1">PHILLY WINS POOL</span>
+</a>
+<button type="button" aria-label="Switch to light mode" style="margin-left: auto; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--soft); cursor: pointer">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+</button>
+</header>
+
+<nav aria-label="Site sections" style="display: flex; gap: 2px; overflow-x: auto; padding: 0 8px; border-bottom: 1px solid var(--line)">
+<a href="index.html" style="flex: none; display: flex; align-items: center; min-height: 46px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--soft); text-decoration: none">This week</a>
+<a href="season.html" style="flex: none; display: flex; align-items: center; min-height: 46px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--soft); text-decoration: none">Season</a>
+<a href="coaches.html" style="flex: none; display: flex; align-items: center; min-height: 46px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--soft); text-decoration: none">Coaches</a>
+<a href="teams.html" style="flex: none; display: flex; align-items: center; min-height: 46px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--soft); text-decoration: none">Teams</a>
+<a href="rosters.html" style="flex: none; display: flex; align-items: center; min-height: 46px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--soft); text-decoration: none">Rosters</a>
+<a href="rules.html" style="flex: none; display: flex; align-items: center; min-height: 46px; padding: 0 10px; font-size: 14px; font-weight: 600; color: var(--soft); text-decoration: none">Rules</a>
+</nav>
+
+<div role="group" aria-label="Pick a week" style="display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 10px 16px; border-bottom: 1px solid var(--line)">
+<span style="flex: none; font-size: 12.5px; font-weight: 700; color: var(--soft); margin-right: 2px">Week</span>
+<a href="week1.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">1</a>
+<a href="week2.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">2</a>
+<a href="week3.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">3</a>
+<a href="week4.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">4</a>
+<a href="week5.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">5</a>
+<a href="week6.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">6</a>
+<a href="week7.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">7</a>
+<a href="week8.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">8</a>
+<a href="week9.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">9</a>
+<a href="week10.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">10</a>
+<a href="week11.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">11</a>
+<a href="week12.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">12</a>
+<a href="week13.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">13</a>
+<a href="week14.html" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--ink); font-weight: 700; font-size: 15px; text-decoration: none">14</a>
+<a href="week15.html" aria-current="page" style="flex: none; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 1px solid var(--gold); border-radius: 6px; background: var(--gold); color: var(--ongold); font-weight: 800; font-size: 15px; text-decoration: none">15</a>
+<a href="season.html" style="flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 6px 0 8px; font-size: 13.5px; font-weight: 700; color: var(--gold); text-decoration: none">All weeks</a>
+</div>
+
+<section aria-labelledby="wk-title" style="position: relative; overflow: hidden; background-color: #0A1F14; background-image: radial-gradient(ellipse at 6% -6%, rgba(255,248,214,.13), transparent 42%), radial-gradient(ellipse at 94% -6%, rgba(255,248,214,.13), transparent 42%), repeating-linear-gradient(90deg, rgba(239,237,224,.045) 0 1px, transparent 1px 39px); color: #EFEDE0; padding: 24px 16px 22px; border-bottom: 4px solid #C9A24B; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: flex-start; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 4px; flex-grow: 1; min-width: 0">
+<span style="font-size: 13.5px; font-weight: 700; color: #C9A24B; letter-spacing: .02em">Week 15 · Final · Posted Tuesday, Dec 22</span>
+<h1 id="wk-title" style="margin: 0; font-family: Anton, Impact, 'Arial Narrow', sans-serif; font-weight: 400; font-size: 56px; line-height: .95; letter-spacing: .005em; text-wrap: balance">Caleb’s 4-0 cuts it to 3.5</h1>
+</div>
+<svg width="54" height="65" viewBox="0 0 60 72" aria-hidden="true" style="flex: none; margin-top: 4px"><path d="M30 3 L56 11 V35 C56 52 45 62 30 69 C15 62 4 52 4 35 V11 Z" fill="#14452C" stroke="#C9A24B" stroke-width="3"></path><path d="M30 9 L50 15 V35 C50 48 42 56 30 62 C18 56 10 48 10 35 V15 Z" fill="none" stroke="#9CCB55" stroke-opacity=".45" stroke-width="1"></path><ellipse cx="30" cy="35" rx="12" ry="7.5" fill="#9A5530" transform="rotate(-28 30 35)"></ellipse><path d="M24.5 38.5 L35.5 31.5" stroke="#F4F1E4" stroke-width="1.6"></path><path d="M27 34 L29 37.5 M29.5 32.6 L31.5 36 M32 31.2 L34 34.6" stroke="#F4F1E4" stroke-width="1.2"></path><rect x="18" y="49" width="24" height="9" rx="2" fill="#0A1F14" stroke="#C9A24B" stroke-width="1"></rect><text x="30" y="56.2" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="7" fill="#EFEDE0" letter-spacing=".6">2026</text></svg>
+</div>
+<p style="margin: 0; font-size: 16.5px; line-height: 1.5; color: #C3D2C7; text-wrap: pretty">Caleb went 4-0, the best week, and he is tied for fourth with Nicole at 28. Virginia went 1-3 and still leads by 3.5, 34 to Mike’s 30.5. Mike’s Panthers beat Virginia’s Bengals 45-20, and his Giants beat her Browns 21-13. Her title odds are 63.7%, down from 76.6, and his are 11.1%. The worst week total is 1.0.</p>
+
+<svg width="358" height="30" viewBox="0 0 358 40" preserveAspectRatio="none" aria-hidden="true" style="display: block; margin-bottom: -12px"><path d="M0 40 V30 H14 V22 H26 V30 H34 V16 H48 V26 H58 V12 H64 V5 H66 V12 H72 V28 H84 V20 H98 V30 H110 V14 H118 V4 H121 V14 H128 V26 H142 V18 H156 V30 H168 V22 H178 V8 H181 V1 H183 V8 H186 V22 H196 V28 H210 V16 H224 V26 H236 V10 H244 V26 H256 V20 H270 V30 H282 V18 H290 V12 H300 V24 H314 V28 H326 V20 H338 V30 H358 V40 Z" fill="#1D4530"></path></svg>
+<div role="group" aria-label="Standings after Week 15" style="position: relative; background: #051109; border: 1px solid #1D4530; border-radius: 6px; padding: 4px 12px 2px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px solid #1D4530; font-size: 12.5px; color: #8FA898"><span style="font-weight: 700; color: #C9A24B">Standings after Week 15</span><span>Final</span></div>
+<div style="display: grid; grid-template-columns: 30px minmax(0, 1fr) 44px 48px 36px; gap: 8px; padding: 7px 0 3px; font-size: 11px; color: #8FA898"><span></span><span>Coach and teams</span><span style="text-align: right">Wk 15</span><span style="text-align: right">Pts</span><span style="text-align: right">Move</span></div>
+<sc-for list="{{standings}}" as="r" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 30px minmax(0, 1fr) 44px 48px 36px; gap: 8px; align-items: center; height: 54px; border-top: 1px solid #12301F">
+<span style="font-family: Anton, Impact, sans-serif; font-size: 16px; color: #8FA898; text-align: right">{{r.rk}}</span>
+<span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 16px; font-weight: 700; color: {{r.nameColor}}">{{r.name}}</b><small style="font-size: 11.5px; color: #8FA898; letter-spacing: .04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.teams}}</small></span>
+<span style="font-size: 13px; color: #C3D2C7; text-align: right; font-variant-numeric: tabular-nums">{{r.wk}}</span>
+<span style="font-family: Anton, Impact, sans-serif; font-size: 32px; line-height: 1; text-align: right; color: {{r.ptsColor}}; font-variant-numeric: tabular-nums">{{r.pts}}</span>
+<span aria-label="{{r.mvLabel}}" style="font-size: 12px; font-weight: 700; text-align: right; white-space: nowrap; color: {{r.mvColor}}">{{r.mv}}</span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12.5px; line-height: 1.45; color: #8FA898">Big number is total points. Arrows are places moved since Week 14. Tied coaches share a rank.</p>
+<a href="rules.html" style="display: flex; align-items: center; gap: 6px; min-height: 44px; font-size: 14.5px; font-weight: 700; color: #C9A24B; text-decoration: none">First time here? How scoring works<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</section>
+
+<section aria-label="Share" style="padding: 20px 16px 0">
+<div style="display: flex; gap: 14px; align-items: center; padding: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px">
+<div aria-hidden="true" style="flex: none; width: 64px; height: 85px; border-radius: 4px; background: #0A1F14; border: 2px solid #C9A24B; display: flex; flex-direction: column; gap: 4px; padding: 7px 6px">
+<div style="height: 6px; width: 34px; background: #C9A24B; border-radius: 1px"></div>
+<div style="height: 4px; background: #EFEDE0; opacity: .8; border-radius: 1px"></div>
+<div style="height: 4px; background: #EFEDE0; opacity: .55; border-radius: 1px"></div>
+<div style="height: 4px; background: #EFEDE0; opacity: .55; border-radius: 1px"></div>
+<div style="height: 4px; background: #EFEDE0; opacity: .55; border-radius: 1px"></div>
+<div style="height: 4px; background: #EFEDE0; opacity: .55; border-radius: 1px"></div>
+<div style="height: 4px; background: #EFEDE0; opacity: .55; border-radius: 1px"></div>
+<div style="height: 4px; background: #EFEDE0; opacity: .55; border-radius: 1px"></div>
+<div style="height: 4px; background: #EFEDE0; opacity: .55; border-radius: 1px"></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="display: flex; flex-direction: column"><b style="font-size: 15.5px">Standings for the group text</b><span style="font-size: 13.5px; color: var(--soft)">An image sized for iMessage, plus a text version.</span></div>
+<div style="display: flex; gap: 8px">
+<a href="share.html" style="display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 14px; border-radius: 6px; background: var(--gold); color: var(--ongold); font-size: 14px; font-weight: 800; text-decoration: none">Save image</a>
+<button type="button" style="min-height: 44px; padding: 0 14px; border-radius: 6px; border: 1px solid var(--line); background: var(--panel2); color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer">Copy text</button>
+</div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="notes-h" style="padding: 38px 16px 0; display: flex; flex-direction: column">
+<h2 id="notes-h" style="margin: 0; font-family: Anton, Impact, 'Arial Narrow', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.05">How everyone's week went</h2>
+<p style="margin: 6px 0 4px; font-size: 14.5px; color: var(--soft)">In standings order. The chip is each coach's record for the week.</p>
+
+<article style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16.5px">Virginia</b><span style="font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--gold); color: var(--ongold)">1-3</span><span style="margin-left: auto; font-family: Anton, Impact, sans-serif; font-size: 20px; color: var(--gold)">34 pts</span></div>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); text-wrap: pretty">1-3, still first, and the lead is 3.5 after it was 4.5. Her Bills beat Nicole’s Bears 34-28 on Saturday night, her only win. Her Bengals lost 20-45 to Mike’s Panthers, her Buccaneers lost 20-32 to Caleb’s Saints, and her Browns lost 13-21 to Mike’s Giants, so she is 7-3 against Mike. She has 34, and her title odds went from 76.6% to 63.7%.</p>
+</article>
+<article style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16.5px">Mike</b><span style="font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--chip); color: var(--ink)">2-2</span><span style="margin-left: auto; font-family: Anton, Impact, sans-serif; font-size: 20px">30.5 pts</span></div>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); text-wrap: pretty">2-2, still second, and 3.5 back at 30.5. The Panthers beat Virginia’s Bengals 45-20 and the Giants beat Virginia’s Browns 21-13, so he is 3-7 against her. The Texans lost 10-16 to Luke’s Jaguars, so he is 6-2 against Luke, and the Chiefs lost 20-23 to Caleb’s Patriots on Monday night, so that series is 4-4. His title odds went from 9.8% to 11.1%.</p>
+</article>
+<article style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16.5px">Drew</b><span style="font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--chip); color: var(--ink)">2-1-1</span><span style="margin-left: auto; font-family: Anton, Impact, sans-serif; font-size: 20px">29.5 pts</span></div>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); text-wrap: pretty">2-1-1, alone in third at 29.5. Atlanta beat Court’s Commanders 22-21, and Detroit beat his own Vikings 27-24 on Sunday night, so that point stayed home. Baltimore tied Luke’s Steelers 13-13, half a point each, and that series is 2-2-1. He’s still 6-0 against me, the only sweep of three or more. 4.5 back of Virginia, and his title odds went from 6.3% to 11.2%.</p>
+</article>
+<article style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16.5px">Caleb</b><span style="font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--chip); color: var(--ink)">4-0</span><span style="margin-left: auto; font-family: Anton, Impact, sans-serif; font-size: 20px">28 pts</span></div>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); text-wrap: pretty">4-0, the best week, up from a tie for fifth to a tie for fourth with Nicole, at 28. The Saints beat Virginia’s Buccaneers 32-20, so he is 5-2 against her. The Jets beat Nicole’s Cardinals 35-14, so that series is 3-3. The Broncos beat my Raiders 31-30, so he is 4-6 against me. The Patriots beat Mike’s Chiefs 23-20 on Monday, so that series is 4-4. Six back of Virginia, and his title odds went from 2.0% to 8.0%.</p>
+</article>
+<article style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16.5px">Nicole</b><span style="font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--chip); color: var(--ink)">1-3</span><span style="margin-left: auto; font-family: Anton, Impact, sans-serif; font-size: 20px">28 pts</span></div>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); text-wrap: pretty">1-3, from a tie for third to a tie for fourth with Caleb, at 28. The Bears lost 28-34 to Virginia’s Bills on Saturday night, so she is 1-3 against her. The Rams beat her own Cowboys 30-23, so that point stayed home. The Cardinals lost 14-35 to Caleb’s Jets, so that series is 3-3. Six back of Virginia, and her title odds went from 3.8% to 3.1%.</p>
+</article>
+<article style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16.5px">Jack</b><span style="font-size: 12px; color: var(--soft)">(me)</span><span style="font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--chip); color: var(--ink)">2-2</span><span style="margin-left: auto; font-family: Anton, Impact, sans-serif; font-size: 20px">26 pts</span></div>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); text-wrap: pretty">2-2, from a tie for fifth to sixth, at 26. My Seahawks beat Luke’s Eagles 25-17 on Saturday, and my Packers beat Court’s Dolphins 28-7, so I am 6-5 against her. The Colts lost 14-20 to Luke’s Titans, so Luke is 4-2 against me, and the Raiders lost 30-31 to Caleb’s Broncos. Eight back of Virginia. Drew is still 6-0 against me, and my title odds went from 0.2% to 0.4%.</p>
+</article>
+<article style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16.5px">Luke</b><span style="font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--chip); color: var(--ink)">2-1-1</span><span style="margin-left: auto; font-family: Anton, Impact, sans-serif; font-size: 20px">25.5 pts</span></div>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); text-wrap: pretty">2-1-1, still seventh, at 25.5. Jacksonville beat Mike’s Texans 16-10, so he is 2-6 against Mike. Tennessee beat my Colts 20-14, so he is 4-2 against me. Philadelphia lost 17-25 to my Seahawks on Saturday. Pittsburgh tied Drew’s Ravens 13-13, half a point each, and that series is 2-2-1. 8.5 back of Virginia, and his title odds went from 1.3% to 2.6%.</p>
+</article>
+<article style="display: flex; flex-direction: column; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--line)">
+<div style="display: flex; align-items: center; gap: 8px"><b style="font-size: 16.5px">Court</b><span style="font-size: 12px; font-weight: 800; padding: 2px 7px; border-radius: 4px; background: var(--chip); color: var(--ink)">1-3</span><span style="margin-left: auto; font-family: Anton, Impact, sans-serif; font-size: 20px">22.5 pts</span></div>
+<p style="margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); text-wrap: pretty">1-3, and still last, at 22.5. San Francisco beat her own Chargers 31-21 on Thursday, so that point stayed home. Washington lost 21-22 to Drew’s Falcons, so she is 2-4 against him. Miami lost 7-28 to my Packers, so she is 5-6 against me. She is 11.5 back of Virginia. Her title odds went from 0.1% to 0.0%.</p>
+</article>
+<section aria-labelledby="ledger-h" style="padding: 34px 16px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="ledger-h" style="margin: 0; font-family: Anton, Impact, 'Arial Narrow', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.05">Head-to-head ledger</h2>
+<p style="margin: 0; font-size: 14.5px; color: var(--soft)">All 32 teams are owned, so every game is one of us against another. The winner's coach gets the point.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ledger}}" as="g" hint-placeholder-count="16">
+<div style="background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 1px; min-width: 0">
+<span style="font-size: 11px; color: var(--soft); margin-bottom: 2px">{{g.day}}</span>
+<div style="display: grid; grid-template-columns: 38px minmax(0, 1fr) 24px; gap: 4px; align-items: baseline; font-size: 13.5px"><b style="letter-spacing: .02em; color: {{g.aColor}}">{{g.a}}</b><span style="color: {{g.aColor}}; font-weight: {{g.aWeight}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{g.ac}}</span><span style="font-family: Anton, Impact, sans-serif; font-size: 16px; text-align: right; color: {{g.aColor}}">{{g.as}}</span></div>
+<div style="display: grid; grid-template-columns: 38px minmax(0, 1fr) 24px; gap: 4px; align-items: baseline; font-size: 13.5px"><b style="letter-spacing: .02em; color: {{g.hColor}}">{{g.h}}</b><span style="color: {{g.hColor}}; font-weight: {{g.hWeight}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{g.hc}}</span><span style="font-family: Anton, Impact, sans-serif; font-size: 16px; text-align: right; color: {{g.hColor}}">{{g.hs}}</span></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="awards-h" style="padding: 34px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 10px">
+<h2 id="awards-h" style="margin: 0; font-family: Anton, Impact, 'Arial Narrow', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.05">Weekly awards</h2>
+<span style="font-size: 12.5px; color: var(--soft)">Swipe for all 7</span>
+</div>
+<div style="display: flex; gap: 10px; overflow-x: auto; margin: 0 -16px; padding: 2px 16px 10px; scroll-snap-type: x mandatory">
+<article style="flex: 0 0 272px; scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 15px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12.5px; font-weight: 700; color: var(--gold)">Caleb</span>
+<h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.1">Perfect week</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft)">4-0, the best week, up from a tie for fifth to a tie for fourth with Nicole, at 28. The Saints beat Virginia’s Buccaneers 32-20, the Jets beat Nicole’s Cardinals 35-14, the Broncos beat my Raiders 31-30, and the Patriots beat Mike’s Chiefs 23-20. Title odds went from 2.0% to 8.0%.</p>
+</article>
+<article style="flex: 0 0 272px; scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 15px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12.5px; font-weight: 700; color: var(--gold)">Virginia</span>
+<h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.1">Still first</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft)">1-3, and the lead is 3.5, 34 to Mike’s 30.5. The Bills beat Nicole’s Bears 34-28. The Bengals lost 20-45 to Mike’s Panthers and the Browns lost 13-21 to Mike’s Giants, so she is 7-3 against him. Title odds went from 76.6% to 63.7%.</p>
+</article>
+<article style="flex: 0 0 272px; scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 15px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12.5px; font-weight: 700; color: var(--gold)">Mike</span>
+<h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.1">Beat her twice</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft)">The Panthers beat Virginia’s Bengals 45-20 and the Giants beat Virginia’s Browns 21-13. 2-2, still second at 30.5, 3.5 back. Title odds went from 9.8% to 11.1%.</p>
+</article>
+<article style="flex: 0 0 272px; scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 15px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12.5px; font-weight: 700; color: var(--gold)">Drew</span>
+<h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.1">Thirteen all</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft)">Baltimore tied Luke’s Steelers 13-13, so Drew and Luke each got a half, and that series is 2-2-1. Atlanta beat Court’s Commanders 22-21. Alone in third at 29.5. He’s still 6-0 against me, the only sweep of three or more.</p>
+</article>
+<article style="flex: 0 0 272px; scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 15px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12.5px; font-weight: 700; color: var(--gold)">Me</span>
+<h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.1">Down to sixth</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft)">The Seahawks beat Luke’s Eagles 25-17, and the Packers beat Court’s Dolphins 28-7. The Colts lost 14-20 to Luke’s Titans. 2-2, from a tie for fifth to sixth, at 26.</p>
+</article>
+<article style="flex: 0 0 272px; scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 15px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12.5px; font-weight: 700; color: var(--gold)">Nicole</span>
+<h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.1">Tied for fourth</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft)">The Rams beat her own Cowboys 30-23, so that point stayed home. The Bears lost 28-34 to Virginia’s Bills. From a tie for third to a tie for fourth with Caleb, at 28.</p>
+</article>
+<article style="flex: 0 0 272px; scroll-snap-align: start; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 14px 15px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 12.5px; font-weight: 700; color: var(--gold)">Court</span>
+<h3 style="margin: 0; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 22px; line-height: 1.1">Still last</h3>
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: var(--soft)">The 49ers beat her own Chargers 31-21, so that point stayed home. The Commanders lost 21-22 to Drew’s Falcons, and the Dolphins lost 7-28 to my Packers. 1-3, still last at 22.5, 11.5 back.</p>
+</article>
+</div>
+</section>
+
+<section aria-labelledby="next-h" style="padding: 30px 16px 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; flex-direction: column; gap: 6px">
+<h2 id="next-h" style="margin: 0; font-family: Anton, Impact, 'Arial Narrow', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.05">Week 16 preview</h2>
+<p style="margin: 0; font-size: 14.5px; color: var(--soft)">Opens Thursday at 8:15, Texans at Eagles. Friday is a Christmas tripleheader. No byes, so it’s 16 games. Times are Eastern.</p>
+</div>
+<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+
+<li style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--goldsoft); border-radius: 6px">
+<span style="font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: .03em">THEY PLAY</span>
+<span style="font-size: 14.5px; line-height: 1.45">Virginia leads Mike by 3.5, 34 to 30.5, and they do not meet this week. Mike’s Texans open Thursday at Luke’s Eagles. Nicole and I play twice: my Packers at her Bears on Friday, and her Rams at my Seahawks on Friday night.</span>
+</li>
+<li style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px">
+<span style="font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: .03em">THURSDAY</span>
+<span style="font-size: 14.5px; line-height: 1.45">Mike’s Texans are at Luke’s Eagles at 8:15. Mike is 3.5 back of Virginia, at 30.5. Luke is 8.5 back, at 25.5.</span>
+</li>
+<li style="display: flex; flex-direction: column; gap: 2px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px">
+<span style="font-size: 12px; font-weight: 800; color: var(--gold); letter-spacing: .03em">STAYS HOME</span>
+<span style="font-size: 14.5px; line-height: 1.45">Court’s Chargers are at her Dolphins on Sunday, and Caleb’s Patriots are at his Jets, so those points stay home. Friday is Christmas: my Packers at Nicole’s Bears at 1:00, Virginia’s Bills at Caleb’s Broncos at 4:30, and Nicole’s Rams at my Seahawks at 8:15. Saturday is a doubleheader, Bengals at Colts and Commanders at Vikings.</span>
+</li>
+</ol>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{nextWeek}}" as="g" hint-placeholder-count="16">
+<div style="background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 7px 10px 8px; display: flex; flex-direction: column; gap: 1px; min-width: 0">
+<span style="font-size: 11px; color: var(--soft); margin-bottom: 2px">{{g.day}}</span>
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px; align-items: baseline; font-size: 13.5px"><b style="letter-spacing: .02em; white-space: nowrap">{{g.a}}</b><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{g.ac}}</span><span style="font-size: 12px; color: var(--soft)">{{g.ar}}</span></div>
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 4px; align-items: baseline; font-size: 13.5px"><b style="letter-spacing: .02em; white-space: nowrap">{{g.h}}</b><span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{g.hc}}</span><span style="font-size: 12px; color: var(--soft)">{{g.hr}}</span></div>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section aria-labelledby="bye-h" style="padding: 34px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<h2 id="bye-h" style="margin: 0; font-family: Anton, Impact, 'Arial Narrow', sans-serif; font-weight: 400; font-size: 30px; line-height: 1.05">Bye watch</h2>
+<p style="margin: 0; font-size: 15px">Nobody is off in Week 16, so all eight of us play with four teams.</p>
+<div style="display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 6px; background: var(--panel)">
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 14px; border-bottom: 1px solid var(--line);">
+<span style="font-size: 13px; font-weight: 800; color: var(--soft); padding-top: 3px">Week 17</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13.5px; color: var(--soft)">No byes. All 32 teams play.</span>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: start; padding: 12px 14px;">
+<span style="font-size: 13px; font-weight: 800; color: var(--soft); padding-top: 3px">Week 18</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<span style="font-size: 13.5px; color: var(--soft)">No byes. All 32 teams play.</span>
+</div>
+</div>
+</div>
+<a href="rosters.html" style="display: flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 700; text-decoration: none">Full bye map for the season</a>
+</section>
+
+<footer style="margin-top: auto; padding: 40px 16px 44px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; border-top: 1px solid var(--line)">
+<span style="font-size: 12px; font-weight: 800; letter-spacing: .06em; color: var(--soft)">QUOTE OF THE SEASON</span>
+<span style="font-family: Anton, Impact, sans-serif; font-size: 36px; line-height: 1.1; color: var(--gold)">“WE LOVE AI”</span>
+<span style="font-size: 14px; font-style: italic; color: var(--soft)">Luke Eisenhardt</span>
+<span style="margin-top: 22px; font-size: 12.5px; color: var(--soft)">Filed by Jackie Ternus, commissioner. Scores from NFL.com and FootballDB.</span>
+<span style="font-size: 11.5px; font-weight: 700; letter-spacing: .08em; color: var(--up)">FOUR TEAMS. ONE GOAL. BRAGGING RIGHTS FOR A YEAR.</span>
+</footer>
+</div>
+</template>
+<script type="text/x-dc" data-dc-script data-props='{"mode":{"editor":"enum","options":["dark","light"],"default":"dark","section":"Theme"},"$preview":{"width":390,"height":5000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var mode = this.props.mode ?? 'dark';
+    // One week's data. Posting a new week means swapping these rows, not redesigning the page.
+    var standings = [
+      ["1", "Virginia", "BUF CIN TB CLE", "1-3", 34, 0],
+      ["2", "Mike", "HOU KC NYG CAR", "2-2", 30.5, 0],
+      ["3", "Drew", "BAL DET MIN ATL", "2-1-1", 29.5, 0],
+      ["T4", "Caleb", "DEN NE NO NYJ", "4-0", 28, 1],
+      ["T4", "Nicole", "LAR CHI DAL ARI", "1-3", 28, -1],
+      ["6", "Jack", "SEA GB IND LV", "2-2", 26, -1],
+      ["7", "Luke", "PHI JAX PIT TEN", "2-1-1", 25.5, 0],
+      ["8", "Court", "SF LAC WAS MIA", "1-3", 22.5, 0]
+    ].map(function (s, i) {
+      var mv = s[5];
+      return {
+        rk: s[0], name: s[1], teams: s[2], wk: s[3], pts: s[4],
+        nameColor: (s[0] === '1' || s[0] === 'T1') ? '#C9A24B' : '#EFEDE0',
+        ptsColor: (s[0] === '1' || s[0] === 'T1') ? '#C9A24B' : '#EFEDE0',
+        mv: mv > 0 ? '▲' + mv : mv < 0 ? '▼' + (-mv) : '–',
+        mvColor: mv > 0 ? '#9CCB55' : '#8FA898',
+        mvLabel: mv > 0 ? 'up ' + mv : mv < 0 ? 'down ' + (-mv) : 'no change'
+      };
+    });
+    var ledger = [
+      ["Thu night", "SF", "Court", 31, "LAC", "Court", 21],
+      ["Sat", "SEA", "Jack", 25, "PHI", "Luke", 17],
+      ["Sat night", "CHI", "Nicole", 28, "BUF", "Virginia", 34],
+      ["Sun", "CIN", "Virginia", 20, "CAR", "Mike", 45],
+      ["Sun", "NO", "Caleb", 32, "TB", "Virginia", 20],
+      ["Sun", "JAX", "Luke", 16, "HOU", "Mike", 10],
+      ["Sun", "IND", "Jack", 14, "TEN", "Luke", 20],
+      ["Sun", "CLE", "Virginia", 13, "NYG", "Mike", 21],
+      ["Sun", "ATL", "Drew", 22, "WAS", "Court", 21],
+      ["Sun", "MIA", "Court", 7, "GB", "Jack", 28],
+      ["Sun", "BAL", "Drew", 13, "PIT", "Luke", 13],
+      ["Late Sun", "NYJ", "Caleb", 35, "ARI", "Nicole", 14],
+      ["Late Sun", "DAL", "Nicole", 23, "LAR", "Nicole", 30],
+      ["Late Sun", "DEN", "Caleb", 31, "LV", "Jack", 30],
+      ["Sun night", "DET", "Drew", 27, "MIN", "Drew", 24],
+      ["Mon night", "NE", "Caleb", 23, "KC", "Mike", 20]
+    ].map(function (g) {
+      var tie = g[3] === g[6], aw = g[3] > g[6]; // a tie is half a point to each coach
+      return {
+        day: g[0], a: g[1], ac: g[2] + (tie ? '  +½' : aw ? '  +1' : ''), as: g[3], h: g[4], hc: g[5] + (tie ? '  +½' : aw ? '' : '  +1'), hs: g[6],
+        aColor: aw || tie ? 'var(--ink)' : 'var(--soft)', hColor: !aw || tie ? 'var(--ink)' : 'var(--soft)',
+        aWeight: aw && !tie ? '700' : '400', hWeight: !aw && !tie ? '700' : '400'
+      };
+    });
+    var rec = { ARI: "4-10", ATL: "4-10", BAL: "4-9-1", BUF: "12-2", CAR: "8-6", CHI: "11-3", CIN: "9-5", CLE: "8-6", DAL: "5-9", DEN: "11-3", DET: "11-3", GB: "8-6", HOU: "5-9", IND: "4-10", JAX: "10-4", KC: "9-5", LAC: "2-12", LAR: "8-6", LV: "5-9", MIA: "1-13", MIN: "10-4", NE: "8-6", NO: "4-10", NYG: "8-5-1", NYJ: "5-9", PHI: "4-10", PIT: "8-5-1", SEA: "9-5", SF: "13-1", TB: "5-9", TEN: "3-11", WAS: "6-7-1" };
+    // Week 16 schedule. No byes.
+    var nextWeek = [
+      ["Thu 8:15", "HOU", "Mike", "PHI", "Luke"],
+      ["Fri 1:00", "GB", "Jack", "CHI", "Nicole"],
+      ["Fri 4:30", "BUF", "Virginia", "DEN", "Caleb"],
+      ["Fri 8:15", "LAR", "Nicole", "SEA", "Jack"],
+      ["Sat 4:30", "CIN", "Virginia", "IND", "Jack"],
+      ["Sat 8:00", "WAS", "Court", "MIN", "Drew"],
+      ["Sun 1:00", "CLE", "Virginia", "BAL", "Drew"],
+      ["Sun 1:00", "LAC", "Court", "MIA", "Court"],
+      ["Sun 1:00", "ARI", "Nicole", "NO", "Caleb"],
+      ["Sun 1:00", "NE", "Caleb", "NYJ", "Caleb"],
+      ["Sun 1:00", "TB", "Virginia", "ATL", "Drew"],
+      ["Sun 1:00", "CAR", "Mike", "PIT", "Luke"],
+      ["Sun 4:05", "TEN", "Luke", "LV", "Jack"],
+      ["Sun 4:25", "SF", "Court", "KC", "Mike"],
+      ["Sun 8:20", "JAX", "Luke", "DAL", "Nicole"],
+      ["Mon 8:15", "NYG", "Mike", "DET", "Drew"],
+    ].map(function (g) {
+      return { day: g[0], a: g[1], ac: g[2], ar: rec[g[1]], h: '@ ' + g[3], hc: g[4], hr: rec[g[3]] };
+    });
+    return { modeClass: 'pwp-' + mode, standings: standings, ledger: ledger, nextWeek: nextWeek };
+  }
+}
+</script>
+</body>
+</html>
