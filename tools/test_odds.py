@@ -18,7 +18,10 @@ pts = {c: 0 for c in C}
 own = {t: c for c, ts in roster.items() for t in ts}
 for w in results:
     for a, h, sa, sh in w:
-        pts[own[a if sa > sh else h]] += 1
+        if sa == sh:  # a tie is half a win each, matching the model
+            pts[own[a]] += 0.5; pts[own[h]] += 0.5
+        else:
+            pts[own[a if sa > sh else h]] += 1
 assert all(min(r["finals"][c]) >= pts[c] for c in C)
 # 4. Rooting guide points the right way: a coach's odds are higher when their own team wins
 #    a game against another coach (checked for every such game next week).
