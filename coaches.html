@@ -150,13 +150,14 @@ class Component extends DCLogic {
       '/KC LAR 17 10,SF NYG 33 23,JAX CHI 9 27,CIN CLE 10 27,LAC TB 12 20,DET ATL 20 12,GB NO 33 20,WAS TEN 20 27,PHI ARI 38 39,MIA DEN 10 41,BUF NE 24 26,CAR MIN 17 30,HOU PIT 10 13,DAL SEA 10 36' +
       '/MIN NE 10 9,NO CAR 35 52,CHI MIA 29 23,TB BAL 33 32,TEN DET 24 31,HOU WAS 19 22,IND PHI 27 0,ATL CLE 13 27,DEN NYJ 24 22,KC CIN 20 30,LAC LV 41 18,NYG SEA 10 38,LAR SF 12 27,BUF GB 40 37,PIT JAX 9 27' +
       '/SF LAC 31 21,SEA PHI 25 17,CHI BUF 28 34,CIN CAR 20 45,NO TB 32 20,JAX HOU 16 10,IND TEN 14 20,CLE NYG 13 21,ATL WAS 22 21,MIA GB 7 28,BAL PIT 13 13,NYJ ARI 35 14,DAL LAR 23 30,DEN LV 31 30,DET MIN 27 24,NE KC 23 20' +
-      '/HOU PHI 17 13,GB CHI 19 21,BUF DEN 24 20,LAR SEA 13 20,CIN IND 41 23,WAS MIN 17 10,TB ATL 26 9,LAC MIA 22 20,ARI NO 16 41,NE NYJ 0 34,CAR PIT 16 6,CLE BAL 20 23,TEN LV 10 16,SF KC 9 20,JAX DAL 30 24,NYG DET 10 17';
-    var NEXT = 'Thu 8:15|BAL|CIN,Sun 1:00|NO|ATL,Sun 1:00|IND|CLE,Sun 1:00|NYG|DAL,Sun 1:00|PIT|TEN,Sun 1:00|BUF|MIA,Sun 1:00|MIN|NYJ,Sun 1:00|SEA|CAR,Sun 4:05|LV|ARI,Sun 4:25|DET|CHI,Sun 4:25|PHI|SF,Sun 8:20|DEN|NE,Sat 4:30|WAS|JAX,Sat 8:00|KC|LAC,Sun 1:00|LAR|TB,Mon 8:15|HOU|GB'.split(',').map(function (g) { var f = g.split('|'); return { day: f[0], a: f[1], h: f[2] }; });
+      '/HOU PHI 17 13,GB CHI 19 21,BUF DEN 24 20,LAR SEA 13 20,CIN IND 41 23,WAS MIN 17 10,TB ATL 26 9,LAC MIA 22 20,ARI NO 16 41,NE NYJ 0 34,CAR PIT 16 6,CLE BAL 20 23,TEN LV 10 16,SF KC 9 20,JAX DAL 30 24,NYG DET 10 17' +
+      '/BAL CIN 30 37';
+    var NEXT = 'Sun 1:00|NO|ATL,Sun 1:00|IND|CLE,Sun 1:00|NYG|DAL,Sun 1:00|PIT|TEN,Sun 1:00|BUF|MIA,Sun 1:00|MIN|NYJ,Sun 1:00|SEA|CAR,Sun 4:05|LV|ARI,Sun 4:25|DET|CHI,Sun 4:25|PHI|SF,Sun 8:20|DEN|NE,Sat 4:30|WAS|JAX,Sat 8:00|KC|LAC,Sun 1:00|LAR|TB,Mon 8:15|HOU|GB'.split(',').map(function (g) { var f = g.split('|'); return { day: f[0], a: f[1], h: f[2] }; });
     // Title-odds model output after Week 16, written by tools/odds.py (win chance now, a week ago, 10th and 90th percentile final score), coach order as C.
     // LEV: for each NEXT game in order, odds if the away team wins, then if the home team wins.
     var WIN = [1.3, 0.9, 70.4, 0.3, 4.7, 0.0, 8.0, 14.2], W2 = [3.1, 2.6, 63.7, 0.4, 8.0, 0.0, 11.2, 11.1];
     var P10 = [32, 30.5, 43, 30, 34, 27.5, 35.5, 38.5], P90 = [42, 38.5, 55, 36, 42, 37.5, 47.5, 48.5];
-    var LEV = [[[1.8,1.0,64.1,0.5,5.5,0.0,10.9,16.2],[1.1,0.9,73.0,0.2,4.4,0.0,6.8,13.4]],[[1.3,1.0,70.6,0.3,5.6,0.0,7.0,14.1],[1.4,0.8,70.3,0.3,3.9,0.0,9.0,14.3]],[[1.8,1.2,65.3,0.6,5.9,0.0,9.6,15.6],[1.1,0.8,72.9,0.2,4.2,0.0,7.3,13.6]],[[1.0,0.9,69.9,0.3,4.6,0.0,7.8,15.7],[1.8,1.0,71.1,0.4,5.0,0.0,8.3,12.4]],[[1.3,1.1,70.4,0.3,4.8,0.0,8.1,14.1],[1.4,0.6,70.6,0.3,4.7,0.0,7.8,14.7]],[[1.3,0.9,70.8,0.3,4.7,0.0,7.9,14.1],[1.5,1.4,62.6,0.5,5.3,0.1,10.5,18.1]],[[1.3,0.9,70.0,0.3,4.2,0.0,9.1,14.2],[1.4,1.0,71.3,0.3,5.9,0.0,5.7,14.3]],[[1.4,1.0,71.5,0.5,4.9,0.0,7.8,12.9],[1.3,0.9,69.0,0.1,4.5,0.0,8.3,15.9]],[[1.0,0.9,70.8,0.4,4.7,0.0,8.0,14.2],[1.8,1.0,69.8,0.2,4.7,0.0,8.1,14.2]],[[0.9,0.9,69.0,0.3,4.7,0.0,9.7,14.4],[1.7,0.9,71.7,0.3,4.8,0.0,6.5,14.1]],[[1.3,1.3,69.5,0.4,5.1,0.0,8.3,14.1],[1.3,0.9,70.6,0.3,4.7,0.0,8.0,14.3]],[[1.1,0.9,71.2,0.3,4.7,0.0,7.9,13.9],[1.6,1.0,69.4,0.3,4.8,0.0,8.2,14.7]],[[1.2,0.6,71.0,0.4,5.0,0.0,8.1,13.6],[1.4,1.1,70.2,0.3,4.6,0.0,8.0,14.5]],[[1.4,0.9,69.6,0.3,4.7,0.0,7.9,15.2],[1.2,1.0,72.9,0.3,5.0,0.0,8.4,11.2]],[[1.8,1.1,68.0,0.4,5.3,0.0,8.6,14.9],[0.6,0.7,74.0,0.2,4.0,0.0,7.2,13.3]],[[1.2,0.8,69.2,0.1,4.6,0.0,8.2,15.9],[1.4,1.0,71.2,0.4,4.8,0.0,7.9,13.3]]];
+    var LEV = [[[1.3,1.0,70.6,0.3,5.6,0.0,7.0,14.1],[1.4,0.8,70.3,0.3,3.9,0.0,9.0,14.3]],[[1.8,1.2,65.3,0.6,5.9,0.0,9.6,15.6],[1.1,0.8,72.9,0.2,4.2,0.0,7.3,13.6]],[[1.0,0.9,69.9,0.3,4.6,0.0,7.8,15.7],[1.8,1.0,71.1,0.4,5.0,0.0,8.3,12.4]],[[1.3,1.1,70.4,0.3,4.8,0.0,8.1,14.1],[1.4,0.6,70.6,0.3,4.7,0.0,7.8,14.7]],[[1.3,0.9,70.8,0.3,4.7,0.0,7.9,14.1],[1.5,1.4,62.6,0.5,5.3,0.1,10.5,18.1]],[[1.3,0.9,70.0,0.3,4.2,0.0,9.1,14.2],[1.4,1.0,71.3,0.3,5.9,0.0,5.7,14.3]],[[1.4,1.0,71.5,0.5,4.9,0.0,7.8,12.9],[1.3,0.9,69.0,0.1,4.5,0.0,8.3,15.9]],[[1.0,0.9,70.8,0.4,4.7,0.0,8.0,14.2],[1.8,1.0,69.8,0.2,4.7,0.0,8.1,14.2]],[[0.9,0.9,69.0,0.3,4.7,0.0,9.7,14.4],[1.7,0.9,71.7,0.3,4.8,0.0,6.5,14.1]],[[1.3,1.3,69.5,0.4,5.1,0.0,8.3,14.1],[1.3,0.9,70.6,0.3,4.7,0.0,8.0,14.3]],[[1.1,0.9,71.2,0.3,4.7,0.0,7.9,13.9],[1.6,1.0,69.4,0.3,4.8,0.0,8.2,14.7]],[[1.2,0.6,71.0,0.4,5.0,0.0,8.1,13.6],[1.4,1.1,70.2,0.3,4.6,0.0,8.0,14.5]],[[1.4,0.9,69.6,0.3,4.7,0.0,7.9,15.2],[1.2,1.0,72.9,0.3,5.0,0.0,8.4,11.2]],[[1.8,1.1,68.0,0.4,5.3,0.0,8.6,14.9],[0.6,0.7,74.0,0.2,4.0,0.0,7.2,13.3]],[[1.2,0.8,69.2,0.1,4.6,0.0,8.2,15.9],[1.4,1.0,71.2,0.4,4.8,0.0,7.9,13.3]]];
 
     var weeks = RESULTS.split('/').map(function (w) { return w.split(',').map(function (g) { var f = g.split(' '); return { a: f[0], h: f[1], as: +f[2], hs: +f[3] }; }); });
     var pts = {}, h2h = {}, selfGames = {}, rec = {}, log = {};
@@ -179,6 +180,8 @@ class Component extends DCLogic {
       });
     });
     var display = ['Virginia', 'Mike', 'Drew', 'Nicole', 'Caleb', 'Jack', 'Luke', 'Court'];
+    var done = {};
+    weeks[weeks.length - 1].forEach(function (g) { done[g.a] = done[g.h] = 1; });
     var lead = Math.max.apply(null, C.map(function (c) { return pts[c]; }));
     var better = C.filter(function (c) { return pts[c] > pts[sel]; }).length;
     var tied = C.some(function (c) { return c !== sel && pts[c] === pts[sel]; });
@@ -197,7 +200,7 @@ class Component extends DCLogic {
       var opp = nx && (nx.a === t ? nx.h : nx.a), oppOwner = nx && OWN[opp];
       return { abbr: t, nick: NICK[t], rec: rec[t][0] + '-' + rec[t][1] + (rec[t][2] ? '-' + rec[t][2] : ''), games: log[t], pts: won,
         pace: pace.toFixed(1), vegas: VEGAS[t], diff: (d >= 0 ? '+' : '') + d.toFixed(1), diffColor: d >= 0 ? 'var(--up)' : 'var(--soft)',
-        bye: BYE[t], next: nx ? 'Week 17 ' + (nx.a === t ? '@ ' : 'vs ') + NICK[opp] + ' (' + oppOwner + ') · ' + nx.day : 'Bye in Week 17' };
+        bye: BYE[t], next: nx ? 'Week 17 ' + (nx.a === t ? '@ ' : 'vs ') + NICK[opp] + ' (' + oppOwner + ') · ' + nx.day : done[t] ? 'Played Week 17' : 'Bye in Week 17' };
     });
     var rooting = LEV.map(function (g, gi) {
       var d = g[0][i] - g[1][i], nx = NEXT[gi];
